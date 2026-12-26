@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Priyanshu Sharma | Mechanical Engineer &amp; LL.B. (IPR)</title>
+  <meta name="description" content="Portfolio of Priyanshu Sharma: Mechanical Engineer and LL.B. (Intellectual Property Law) student at RGSOIPL, IIT Kharagpur.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-page: #F4F2EC;
+      --bg-card: #F4F2EC;
+      --bg-invert: #0A0A0A;
+      --text-primary: #0A0A0A;
+      --text-secondary: #383631;
+      --text-muted: #57544D;
+      --text-invert: #F4F2EC;
+      --text-on-invert-muted: #D4D1C8;
+      --border-strong: #0A0A0A;
+      --accent-fill: #C42503;
+      --accent-text: #B52203;
+      --accent-on-invert: #FF6B4A;
+      --dot-color: rgba(10, 10, 10, 0.22);
+      --shadow-color: #0A0A0A;
+      --shadow-sm: 3px 3px 0 var(--shadow-color);
+      --shadow-md: 5px 5px 0 var(--shadow-color);
+      --shadow-lg: 8px 8px 0 var(--shadow-color);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    /* Use clip instead of hidden so position: sticky on the header stays functional */
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .swiss-dot-bg {
+      background-color: var(--bg-page);
+      background-image: radial-gradient(var(--dot-color) 1.15px, transparent 1.15px);
+      background-size: 26px 26px;
+    }
+
+    .font-mono-spec {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: -100%;
+      left: 1rem;
+      z-index: 70;
+      padding: 0.75rem 1rem;
+      background-color: var(--bg-invert);
+      color: var(--text-invert);
+      border: 2px solid var(--border-strong);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .line-a { border: 2px solid var(--border-strong); }
+    .line-t { border-top: 2px solid var(--border-strong); }
+    .line-b { border-bottom: 2px solid var(--border-strong); }
+    .line-l { border-left: 2px solid var(--border-strong); }
+    .line-r { border-right: 2px solid var(--border-strong); }
+    .divide-strong > * + * { border-top: 2px solid var(--border-strong); }
+
+    .brand-mark {
+      background-color: var(--accent-fill);
+      color: #FFFFFF;
+      box-shadow: 2px 2px 0 var(--shadow-color);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .group:hover .brand-mark {
+      background-color: var(--bg-invert);
+      color: var(--text-invert);
+    }
+
+    .drawer-close-btn {
+      border: 1.5px solid currentColor;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .drawer-close-btn:hover {
+      background-color: var(--text-invert);
+      color: var(--bg-invert);
+    }
+
+    .drawer-close-btn:focus-visible {
+      outline: 3px solid var(--accent-on-invert);
+      outline-offset: 2px;
+    }
+
+    .copy-email-link {
+      color: var(--text-primary);
+      transition: color 140ms ease;
+    }
+
+    .copy-email-link:hover {
+      color: var(--accent-text);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--accent-fill);
+      outline-offset: 2px;
+    }
+
+    /* Fade the wireframe behind the hero copy so text contrast stays clean across viewports */
+    #hero-cad-canvas {
+      -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.35) 50%, rgba(0, 0, 0, 1) 76%);
+      mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.16) 0%, rgba(0, 0, 0, 0.35) 50%, rgba(0, 0, 0, 1) 76%);
+    }
+
+    @media (max-width: 767px) {
+      #hero-cad-canvas {
+        opacity: 0.32;
+        -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.1) 46%, rgba(0, 0, 0, 0.9) 100%);
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.1) 46%, rgba(0, 0, 0, 0.9) 100%);
+      }
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background-color: var(--accent-fill);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .btn-brutal-primary {
+      background-color: var(--accent-fill);
+      color: #FFFFFF;
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, color 140ms ease;
+    }
+
+    .btn-brutal-primary:hover {
+      background-color: var(--bg-invert);
+      color: var(--text-invert);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-brutal-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+
+    .btn-brutal-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn-brutal-secondary:hover {
+      background-color: var(--bg-invert);
+      color: var(--text-invert);
+      border-color: var(--bg-invert);
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-brutal-secondary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--shadow-color);
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--text-primary);
+      transition: color 140ms ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent-fill);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 180ms ease;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-link.is-active {
+      color: var(--accent-text);
+    }
+
+    .exp-row {
+      background-color: var(--bg-card);
+    }
+
+    .exp-trigger {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .exp-trigger:hover {
+      background-color: var(--bg-invert);
+      color: var(--text-invert);
+    }
+
+    .exp-accent {
+      color: var(--accent-text);
+      transition: color 150ms ease;
+    }
+
+    .exp-sub {
+      color: var(--text-secondary);
+      transition: color 150ms ease;
+    }
+
+    .exp-meta {
+      color: var(--text-muted);
+      transition: color 150ms ease;
+    }
+
+    .exp-trigger:hover .exp-accent {
+      color: var(--accent-on-invert);
+    }
+
+    .exp-trigger:hover .exp-sub,
+    .exp-trigger:hover .exp-meta {
+      color: var(--text-on-invert-muted);
+    }
+
+    .exp-plus {
+      transition: transform 200ms ease;
+    }
+
+    .exp-item[data-open="true"] .exp-plus {
+      transform: rotate(45deg);
+    }
+
+    .exp-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 240ms ease;
+    }
+
+    .exp-item[data-open="true"] .exp-panel {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+
+    .exp-panel-inner {
+      overflow: hidden;
+    }
+
+    .cap-row {
+      background-color: var(--bg-card);
+    }
+
+    .cap-idx {
+      color: var(--accent-text);
+    }
+
+    .exhibit-card {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+      text-align: left;
+      transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+
+    .exhibit-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--bg-invert);
+    }
+
+    .exhibit-art {
+      transition: border-color 160ms ease;
+    }
+
+    .exhibit-card:hover .exhibit-art {
+      border-bottom-color: var(--text-invert);
+    }
+
+    .exhibit-foot {
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .exhibit-foot-meta {
+      color: var(--text-muted);
+      transition: color 160ms ease;
+    }
+
+    .exhibit-foot-desc {
+      color: var(--text-secondary);
+      transition: color 160ms ease;
+    }
+
+    .exhibit-foot-cta {
+      color: var(--accent-text);
+      transition: color 160ms ease;
+    }
+
+    .exhibit-card:hover .exhibit-foot {
+      background-color: var(--bg-invert);
+      color: var(--text-invert);
+    }
+
+    .exhibit-card:hover .exhibit-foot-meta,
+    .exhibit-card:hover .exhibit-foot-desc {
+      color: var(--text-on-invert-muted);
+    }
+
+    .exhibit-card:hover .exhibit-foot-cta {
+      color: var(--accent-on-invert);
+    }
+
+    .art-origin {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .art-origin-left {
+      transform-box: fill-box;
+      transform-origin: left center;
+    }
+
+    .art-ribbon-stroke {
+      stroke-dasharray: 540;
+      stroke-dashoffset: 0;
+    }
+
+    @keyframes artSpinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes artSpinCCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes artCorePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    @keyframes artSledGlide {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(132px); }
+    }
+
+    @keyframes artHeadSweep {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(104px); }
+    }
+
+    @keyframes artLayerBuild {
+      0%, 100% { transform: scaleX(0.28); }
+      50% { transform: scaleX(1); }
+    }
+
+    @keyframes artGantrySlide {
+      0%, 100% { transform: translateX(-46px); }
+      50% { transform: translateX(64px); }
+    }
+
+    @keyframes artRibbonTrace {
+      0% { stroke-dashoffset: 540; }
+      55%, 80% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: 540; }
+    }
+
+    .exhibit-card:hover .art-rotor-cw,
+    .drawer-art-active .art-rotor-cw {
+      animation: artSpinCW 3.2s linear infinite;
+    }
+
+    .exhibit-card:hover .art-rotor-ccw,
+    .drawer-art-active .art-rotor-ccw {
+      animation: artSpinCCW 3.2s linear infinite;
+    }
+
+    .exhibit-card:hover .art-core-pulse,
+    .drawer-art-active .art-core-pulse {
+      animation: artCorePulse 1.8s ease-in-out infinite;
+    }
+
+    .exhibit-card:hover .art-saw-spin,
+    .drawer-art-active .art-saw-spin {
+      animation: artSpinCW 4.2s linear infinite;
+    }
+
+    .exhibit-card:hover .art-sled-move,
+    .drawer-art-active .art-sled-move {
+      animation: artSledGlide 3.4s ease-in-out infinite;
+    }
+
+    .exhibit-card:hover .art-head-move,
+    .drawer-art-active .art-head-move {
+      animation: artHeadSweep 3.2s ease-in-out infinite;
+    }
+
+    .exhibit-card:hover .art-layer-grow,
+    .drawer-art-active .art-layer-grow {
+      animation: artLayerBuild 3.2s ease-in-out infinite;
+    }
+
+    .exhibit-card:hover .art-gantry-move,
+    .drawer-art-active .art-gantry-move {
+      animation: artGantrySlide 3.8s ease-in-out infinite;
+    }
+
+    .exhibit-card:hover .art-ribbon-stroke,
+    .drawer-art-active .art-ribbon-stroke {
+      animation: artRibbonTrace 3.8s ease-in-out infinite;
+    }
+
+    .fade-in-hero {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--d, 0ms);
+    }
+
+    body.hero-ready .fade-in-hero {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #drawer-backdrop {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms ease, visibility 220ms ease;
+    }
+
+    #drawer-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #spec-drawer {
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), visibility 280ms ease;
+    }
+
+    #spec-drawer.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in-hero,
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .art-rotor-cw,
+      .art-rotor-ccw,
+      .art-core-pulse,
+      .art-saw-spin,
+      .art-sled-move,
+      .art-head-move,
+      .art-layer-grow,
+      .art-gantry-move,
+      .art-ribbon-stroke {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="swiss-dot-bg">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="sticky top-0 z-40 line-b" style="background-color: var(--bg-page);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="group flex items-center gap-3 font-bold text-base tracking-tight min-h-[44px]">
+        <span class="brand-mark w-8 h-8 line-a font-mono-spec text-xs font-bold inline-flex items-center justify-center shrink-0" aria-hidden="true">PS</span>
+        <span>Priyanshu Sharma</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary navigation">
+        <a href="#about" class="nav-link py-1"><span class="font-mono-spec text-xs mr-1.5" style="color: var(--text-muted);">01</span>About</a>
+        <a href="#experience" class="nav-link py-1"><span class="font-mono-spec text-xs mr-1.5" style="color: var(--text-muted);">02</span>Experience</a>
+        <a href="#builds" class="nav-link py-1"><span class="font-mono-spec text-xs mr-1.5" style="color: var(--text-muted);">03</span>Builds</a>
+        <a href="#credentials" class="nav-link py-1"><span class="font-mono-spec text-xs mr-1.5" style="color: var(--text-muted);">04</span>Education</a>
+        <a href="#contact" class="nav-link py-1"><span class="font-mono-spec text-xs mr-1.5" style="color: var(--text-muted);">05</span>Internships</a>
+      </nav>
+
+      <button type="button" id="mobile-menu-btn" class="md:hidden btn-brutal-secondary px-3 min-h-[44px] min-w-[44px] flex items-center justify-center" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="2" y1="5" x2="18" y2="5"></line>
+          <line x1="2" y1="10" x2="18" y2="10"></line>
+          <line x1="2" y1="15" x2="18" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobile-menu" class="hidden md:hidden line-t" style="background-color: var(--bg-page);" aria-label="Mobile navigation">
+      <div class="px-4 py-3 flex flex-col divide-strong">
+        <a href="#about" class="mobile-nav-link py-3 text-base font-semibold flex items-center justify-between min-h-[44px]">
+          <span>About</span><span class="font-mono-spec text-xs" style="color: var(--text-muted);">01</span>
+        </a>
+        <a href="#experience" class="mobile-nav-link py-3 text-base font-semibold flex items-center justify-between min-h-[44px]">
+          <span>Experience</span><span class="font-mono-spec text-xs" style="color: var(--text-muted);">02</span>
+        </a>
+        <a href="#builds" class="mobile-nav-link py-3 text-base font-semibold flex items-center justify-between min-h-[44px]">
+          <span>Hardware &amp; CAD builds</span><span class="font-mono-spec text-xs" style="color: var(--text-muted);">03</span>
+        </a>
+        <a href="#credentials" class="mobile-nav-link py-3 text-base font-semibold flex items-center justify-between min-h-[44px]">
+          <span>Education &amp; skills</span><span class="font-mono-spec text-xs" style="color: var(--text-muted);">04</span>
+        </a>
+        <a href="#contact" class="mobile-nav-link py-3 text-base font-semibold flex items-center justify-between min-h-[44px]">
+          <span>Internships</span><span class="font-mono-spec text-xs" style="color: var(--accent-text);">05</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="relative overflow-hidden line-b">
+      <canvas id="hero-cad-canvas" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+      <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28">
+        <div class="fade-in-hero flex flex-wrap items-center justify-between gap-4 mb-10 sm:mb-14 font-mono-spec text-xs" style="--d: 40ms;">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 line-a font-semibold" style="background-color: var(--bg-page); box-shadow: var(--shadow-sm);">
+            <span class="inline-block w-2 h-2 shrink-0" style="background-color: var(--accent-fill);" aria-hidden="true"></span>
+            <span>Open for Legal Internship</span>
+          </div>
+          <div class="font-medium" style="color: var(--text-muted);">
+            <span style="color: var(--text-primary);">Delhi NCR, India</span> · LL.B. (IPR) · IIT KGP
+          </div>
+        </div>
+
+        <div class="max-w-3xl">
+          <h1 class="fade-in-hero text-4xl sm:text-6xl lg:text-[4.5rem] font-bold tracking-tight leading-[1.03] mb-6" style="--d: 110ms;">
+            Shop-floor engineer, now <span style="color: var(--accent-text);">studying</span> law
+          </h1>
+
+          <p class="fade-in-hero text-base sm:text-lg leading-relaxed max-w-2xl mb-9" style="--d: 190ms; color: var(--text-secondary);">
+            Mechanical engineer studying Intellectual Property Law (LL.B.) at RGSOIPL, IIT Kharagpur, with 2.5+ years in CNC manufacturing, CAD/CAM workflows, and plant quality systems.
+          </p>
+
+          <div class="fade-in-hero flex flex-wrap items-center gap-4" style="--d: 260ms;">
+            <a href="#contact" class="btn-brutal-primary px-6 py-3.5 min-h-[48px] inline-flex items-center gap-2 text-sm sm:text-base font-semibold">
+              <span>Get in touch</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4"></path>
+              </svg>
+            </a>
+            <a href="#builds" class="btn-brutal-secondary px-6 py-3.5 min-h-[48px] inline-flex items-center gap-2 text-sm sm:text-base font-semibold">
+              <span>See hardware builds</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="line-b" style="background-color: var(--bg-page);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex items-center gap-3 mb-10 reveal">
+          <span class="font-mono-spec text-xs font-semibold px-2.5 py-1" style="background-color: var(--bg-invert); color: var(--text-invert);">01</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">About</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <blockquote class="lg:col-span-5 pl-5 reveal" style="border-left: 4px solid var(--accent-fill);">
+            <p class="text-xl sm:text-2xl font-semibold leading-snug tracking-tight">
+              I read engineering drawings, dissect mechanical assemblies, and understand what makes a design actually work on a shop floor.
+            </p>
+          </blockquote>
+
+          <div class="lg:col-span-7 space-y-5 text-base sm:text-lg leading-relaxed reveal" style="color: var(--text-secondary);">
+            <p>
+              Before law school, I spent 2.5+ years running daily operations at my family's manufacturing unit, where I built CAD/CAM workflows, handled quoting, and fixed shop-floor bottlenecks. Earlier, I joined Steel Strips Wheels Ltd. (SSWL) as a fresh graduate and learned SOPs, dimensional inspection, and process documentation inside an alloy wheel plant.
+            </p>
+            <p>
+              I have built hardware projects both solo and in teams, working across CAD, CAM, and manufacturing tolerances for milling, lathe work, and 3D printing. I am looking for legal internships in litigation, corporate and commercial law, dispute resolution, regulatory work, or IP, and I am always glad to speak with advocates and law firms.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="line-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex items-center gap-3 mb-10 reveal">
+          <span class="font-mono-spec text-xs font-semibold px-2.5 py-1" style="background-color: var(--bg-invert); color: var(--text-invert);">02</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Experience</h2>
+        </div>
+
+        <div class="line-a divide-strong reveal" style="background-color: var(--bg-page); box-shadow: var(--shadow-md);">
+          <div class="exp-item" data-open="true">
+            <button type="button" class="exp-trigger w-full text-left p-5 sm:p-7 flex items-start justify-between gap-4" aria-expanded="true" aria-controls="exp-panel-1">
+              <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+                <span class="font-mono-spec text-xs font-semibold md:col-span-1 exp-accent">01</span>
+                <div class="md:col-span-7">
+                  <h3 class="text-xl sm:text-2xl font-bold tracking-tight">Business Operations Associate</h3>
+                  <p class="text-sm sm:text-base font-medium mt-1 exp-sub">Design'n'Cut · Full-time</p>
+                </div>
+                <div class="md:col-span-4 md:text-right font-mono-spec text-xs exp-meta">
+                  <div>Jan 2024 – Jul 2026</div>
+                  <div class="mt-0.5">Rewari, Haryana, India · On-site</div>
+                </div>
+              </div>
+              <span class="exp-plus w-7 h-7 shrink-0 inline-flex items-center justify-center font-mono-spec text-xl font-bold leading-none mt-0.5" aria-hidden="true">+</span>
+            </button>
+            <div id="exp-panel-1" class="exp-panel" aria-hidden="false">
+              <div class="exp-panel-inner">
+                <div class="px-5 sm:px-7 pb-6 pt-1 flex items-start gap-4">
+                  <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6">
+                    <div class="md:col-start-2 md:col-span-10 space-y-2.5 text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+                      <p>Ran daily operations at my family's manufacturing unit, taking jobs from client enquiry and quoting to finished parts.</p>
+                      <p>Set up CAD/CAM workflows in FreeCAD and Inkscape to turn customer sketches into ready-to-cut CNC router files.</p>
+                      <p>Fixed shop-floor bottlenecks and built in-house jigs and fixtures, including a linear-bearing sliding saw, to cut rework and speed up repeat jobs.</p>
+                    </div>
+                  </div>
+                  <span class="hidden md:block w-7 shrink-0" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-item" data-open="false">
+            <button type="button" class="exp-trigger w-full text-left p-5 sm:p-7 flex items-start justify-between gap-4" aria-expanded="false" aria-controls="exp-panel-2">
+              <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+                <span class="font-mono-spec text-xs font-semibold md:col-span-1 exp-accent">02</span>
+                <div class="md:col-span-7">
+                  <h3 class="text-xl sm:text-2xl font-bold tracking-tight">Executive Trainee</h3>
+                  <p class="text-sm sm:text-base font-medium mt-1 exp-sub">Steel Strips Wheels Limited · Full-time</p>
+                </div>
+                <div class="md:col-span-4 md:text-right font-mono-spec text-xs exp-meta">
+                  <div>Aug 2023 – Nov 2023</div>
+                  <div class="mt-0.5">Mehsana, Gujarat, India · On-site</div>
+                </div>
+              </div>
+              <span class="exp-plus w-7 h-7 shrink-0 inline-flex items-center justify-center font-mono-spec text-xl font-bold leading-none mt-0.5" aria-hidden="true">+</span>
+            </button>
+            <div id="exp-panel-2" class="exp-panel" aria-hidden="true">
+              <div class="exp-panel-inner">
+                <div class="px-5 sm:px-7 pb-6 pt-1 flex items-start gap-4">
+                  <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6">
+                    <div class="md:col-start-2 md:col-span-10 space-y-2.5 text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+                      <p>Studied alloy wheel production at the Mehsana plant across melting, low-pressure die casting (LPDC), CNC machining, painting, and final inspection, following plant SOPs and stage-wise quality checks.</p>
+                      <p>Moved into the quality department, working with 5S, Kaizen, Total Quality Management (TQM), and the 7 QC Tools on the production floor.</p>
+                    </div>
+                  </div>
+                  <span class="hidden md:block w-7 shrink-0" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exp-row p-5 sm:p-7 flex items-start justify-between gap-4">
+            <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
+              <span class="font-mono-spec text-xs font-semibold md:col-span-1 exp-accent">03</span>
+              <div class="md:col-span-7">
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight">Engineer Intern</h3>
+                <p class="text-sm sm:text-base font-medium mt-1 exp-sub">UNIPRODUCTS (INDIA) LTD · Internship</p>
+              </div>
+              <div class="md:col-span-4 md:text-right font-mono-spec text-xs exp-meta">
+                <div>Jan 2023 – Jul 2023</div>
+                <div class="mt-0.5">Rewari, Haryana, India · On-site</div>
+              </div>
+            </div>
+            <span class="w-7 h-7 shrink-0" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="builds" class="line-b" style="background-color: var(--bg-page);">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex items-center gap-3 mb-10 reveal">
+          <span class="font-mono-spec text-xs font-semibold px-2.5 py-1" style="background-color: var(--bg-invert); color: var(--text-invert);">03</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Hardware &amp; CAD builds</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+          <button type="button" class="exhibit-card group reveal flex flex-col w-full" data-exhibit="0">
+            <div class="exhibit-art w-full aspect-[16/10] line-b overflow-hidden">
+              <svg viewBox="0 0 480 300" class="w-full h-full block" aria-hidden="true">
+                <rect width="480" height="300" fill="#ECE9E0"></rect>
+                <rect x="0" y="0" width="240" height="300" fill="#0A0A0A"></rect>
+                <rect x="240" y="150" width="240" height="150" fill="#C42503"></rect>
+                <line x1="128" y1="78" x2="352" y2="222" stroke="#F4F2EC" stroke-width="14"></line>
+                <line x1="352" y1="78" x2="128" y2="222" stroke="#0A0A0A" stroke-width="14"></line>
+                <g class="art-origin art-rotor-cw">
+                  <circle cx="128" cy="78" r="52" fill="#F4F2EC" stroke="#0A0A0A" stroke-width="4"></circle>
+                  <path d="M128 26 A52 52 0 0 1 180 78 L128 78 Z" fill="#C42503"></path>
+                  <path d="M128 130 A52 52 0 0 1 76 78 L128 78 Z" fill="#0A0A0A"></path>
+                  <circle cx="128" cy="78" r="10" fill="#F4F2EC" stroke="#0A0A0A" stroke-width="3"></circle>
+                </g>
+                <g class="art-origin art-rotor-ccw">
+                  <circle cx="352" cy="78" r="52" fill="#0A0A0A" stroke="#0A0A0A" stroke-width="4"></circle>
+                  <path d="M352 26 A52 52 0 0 1 404 78 L352 78 Z" fill="#F4F2EC"></path>
+                  <path d="M352 130 A52 52 0 0 1 300 78 L352 78 Z" fill="#C42503"></path>
+                  <circle cx="352" cy="78" r="10" fill="#ECE9E0" stroke="#0A0A0A" stroke-width="3"></circle>
+                </g>
+                <g class="art-origin art-rotor-ccw">
+                  <circle cx="128" cy="222" r="52" fill="#C42503" stroke="#0A0A0A" stroke-width="4"></circle>
+                  <path d="M128 170 A52 52 0 0 1 180 222 L128 222 Z" fill="#0A0A0A"></path>
+                  <path d="M128 274 A52 52 0 0 1 76 222 L128 222 Z" fill="#F4F2EC"></path>
+                  <circle cx="128" cy="222" r="10" fill="#F4F2EC" stroke="#0A0A0A" stroke-width="3"></circle>
+                </g>
+                <g class="art-origin art-rotor-cw">
+                  <circle cx="352" cy="222" r="52" fill="#F4F2EC" stroke="#0A0A0A" stroke-width="4"></circle>
+                  <path d="M352 170 A52 52 0 0 1 404 222 L352 222 Z" fill="#0A0A0A"></path>
+                  <path d="M352 274 A52 52 0 0 1 300 222 L352 222 Z" fill="#ECE9E0"></path>
+                  <circle cx="352" cy="222" r="10" fill="#C42503" stroke="#0A0A0A" stroke-width="3"></circle>
+                </g>
+                <rect x="212" y="122" width="56" height="56" fill="#0A0A0A" stroke="#F4F2EC" stroke-width="4"></rect>
+                <circle class="art-origin art-core-pulse" cx="240" cy="150" r="15" fill="#C42503"></circle>
+              </svg>
+            </div>
+            <div class="exhibit-foot p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono-spec text-xs mb-2.5 exhibit-foot-meta">
+                  <span>01</span>
+                  <span>Feb 2026 – Present</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight mb-2">65mm Micro FPV Drone</h3>
+                <p class="text-sm sm:text-base leading-relaxed exhibit-foot-desc">
+                  65mm wheelbase ducted micro FPV frame modelled in FreeCAD, with static FEA on motor mounts and prop guards under thrust loads.
+                </p>
+              </div>
+              <div class="font-mono-spec text-xs font-semibold flex items-center gap-1.5 exhibit-foot-cta">
+                <span>Read build notes</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="exhibit-card group reveal flex flex-col w-full" data-exhibit="1">
+            <div class="exhibit-art w-full aspect-[16/10] line-b overflow-hidden">
+              <svg viewBox="0 0 480 300" class="w-full h-full block" aria-hidden="true">
+                <rect width="480" height="300" fill="#F4F2EC"></rect>
+                <rect x="330" y="0" width="150" height="196" fill="#ECE9E0"></rect>
+                <g class="art-origin art-saw-spin">
+                  <circle cx="240" cy="186" r="108" fill="#C42503" stroke="#0A0A0A" stroke-width="4"></circle>
+                  <circle cx="240" cy="186" r="108" fill="none" stroke="#0A0A0A" stroke-width="10" stroke-dasharray="14 14.3"></circle>
+                  <line x1="240" y1="86" x2="240" y2="286" stroke="#0A0A0A" stroke-width="3"></line>
+                  <line x1="140" y1="186" x2="340" y2="186" stroke="#0A0A0A" stroke-width="3"></line>
+                  <circle cx="240" cy="186" r="24" fill="#F4F2EC" stroke="#0A0A0A" stroke-width="4"></circle>
+                </g>
+                <rect x="0" y="196" width="480" height="104" fill="#0A0A0A"></rect>
+                <rect x="36" y="232" width="408" height="10" fill="#F4F2EC"></rect>
+                <rect x="36" y="256" width="408" height="6" fill="#C42503"></rect>
+                <g class="art-sled-move">
+                  <rect x="64" y="152" width="146" height="44" fill="#0A0A0A" stroke="#F4F2EC" stroke-width="3"></rect>
+                  <rect x="82" y="164" width="110" height="18" fill="#ECE9E0"></rect>
+                  <rect x="92" y="218" width="38" height="36" fill="#C42503" stroke="#F4F2EC" stroke-width="2.5"></rect>
+                  <rect x="150" y="218" width="38" height="36" fill="#F4F2EC" stroke="#0A0A0A" stroke-width="2.5"></rect>
+                </g>
+              </svg>
+            </div>
+            <div class="exhibit-foot p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono-spec text-xs mb-2.5 exhibit-foot-meta">
+                  <span>02</span>
+                  <span>Jun 2024 · Design'n'Cut</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight mb-2">Circular Table Saw with Linear Bearing</h3>
+                <p class="text-sm sm:text-base leading-relaxed exhibit-foot-desc">
+                  1-DOF linear-bearing sliding table and frame-mounted circular saw built to cut long wooden planks cleanly with less operator effort.
+                </p>
+              </div>
+              <div class="font-mono-spec text-xs font-semibold flex items-center gap-1.5 exhibit-foot-cta">
+                <span>Read build notes</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="exhibit-card group reveal flex flex-col w-full" data-exhibit="2">
+            <div class="exhibit-art w-full aspect-[16/10] line-b overflow-hidden">
+              <svg viewBox="0 0 480 300" class="w-full h-full block" aria-hidden="true">
+                <rect width="480" height="300" fill="#ECE9E0"></rect>
+                <rect x="332" y="0" width="148" height="300" fill="#0A0A0A"></rect>
+                <circle cx="406" cy="92" r="44" fill="#C42503"></circle>
+                <rect x="370" y="164" width="72" height="10" fill="#F4F2EC"></rect>
+                <rect x="370" y="186" width="48" height="10" fill="#F4F2EC"></rect>
+                <rect x="44" y="34" width="50" height="232" fill="#0A0A0A"></rect>
+                <rect x="44" y="230" width="268" height="36" fill="#0A0A0A"></rect>
+                <rect x="94" y="76" width="218" height="30" fill="#0A0A0A"></rect>
+                <rect x="94" y="88" width="218" height="6" fill="#F4F2EC"></rect>
+                <g class="art-head-move">
+                  <rect x="116" y="66" width="44" height="58" fill="#C42503" stroke="#0A0A0A" stroke-width="3.5"></rect>
+                  <polygon points="128,124 148,124 138,144" fill="#0A0A0A"></polygon>
+                </g>
+                <rect x="116" y="206" width="144" height="16" fill="#0A0A0A"></rect>
+                <rect x="116" y="184" width="144" height="16" fill="#C42503"></rect>
+                <rect x="116" y="162" width="144" height="16" fill="#0A0A0A"></rect>
+                <rect class="art-origin-left art-layer-grow" x="116" y="144" width="144" height="12" fill="#C42503"></rect>
+              </svg>
+            </div>
+            <div class="exhibit-foot p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono-spec text-xs mb-2.5 exhibit-foot-meta">
+                  <span>03</span>
+                  <span>Dec 2023 – Apr 2024</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight mb-2">Cantilever Cartesian FDM 3D Printer</h3>
+                <p class="text-sm sm:text-base leading-relaxed exhibit-foot-desc">
+                  Custom cantilever 3D printer built from aluminium extrusions, linear rails, a BTT SKR V1.4 Turbo board, and TMC2209 drivers.
+                </p>
+              </div>
+              <div class="font-mono-spec text-xs font-semibold flex items-center gap-1.5 exhibit-foot-cta">
+                <span>Read build notes</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="exhibit-card group reveal flex flex-col w-full" data-exhibit="3">
+            <div class="exhibit-art w-full aspect-[16/10] line-b overflow-hidden">
+              <svg viewBox="0 0 480 300" class="w-full h-full block" aria-hidden="true">
+                <rect width="480" height="300" fill="#F4F2EC"></rect>
+                <rect x="0" y="0" width="96" height="300" fill="#0A0A0A"></rect>
+                <circle cx="48" cy="64" r="18" fill="#C42503"></circle>
+                <circle cx="48" cy="122" r="18" fill="#F4F2EC"></circle>
+                <circle cx="48" cy="180" r="18" fill="#ECE9E0" stroke="#C42503" stroke-width="5"></circle>
+                <circle cx="48" cy="238" r="18" fill="#C42503" stroke="#F4F2EC" stroke-width="4"></circle>
+                <rect x="130" y="34" width="312" height="232" fill="#ECE9E0" stroke="#0A0A0A" stroke-width="3.5"></rect>
+                <path class="art-ribbon-stroke" d="M158 228 C196 92, 260 250, 306 116 C334 44, 384 198, 414 82" fill="none" stroke="#C42503" stroke-width="11" stroke-linecap="square"></path>
+                <path d="M158 242 C202 128, 262 254, 314 142 C342 82, 386 212, 414 114" fill="none" stroke="#0A0A0A" stroke-width="3.5"></path>
+                <g class="art-gantry-move">
+                  <rect x="236" y="16" width="18" height="268" fill="#0A0A0A"></rect>
+                  <rect x="224" y="112" width="42" height="42" fill="#C42503" stroke="#0A0A0A" stroke-width="3.5"></rect>
+                  <circle cx="245" cy="133" r="8" fill="#F4F2EC"></circle>
+                </g>
+              </svg>
+            </div>
+            <div class="exhibit-foot p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between gap-2 font-mono-spec text-xs mb-2.5 exhibit-foot-meta">
+                  <span>04</span>
+                  <span>Sep 2022 – Nov 2022 · Final Year Project</span>
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold tracking-tight mb-2">Pen Plotter with Automatic Pen Change</h3>
+                <p class="text-sm sm:text-base leading-relaxed exhibit-foot-desc">
+                  B.Tech. final year team project: an Arduino XY pen plotter with an automatic tool changer (ATC) that swaps pens mid-job for multi-colour plots.
+                </p>
+              </div>
+              <div class="font-mono-spec text-xs font-semibold flex items-center gap-1.5 exhibit-foot-cta">
+                <span>Read build notes</span>
+                <span aria-hidden="true">→</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials" class="line-b">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex items-center gap-3 mb-10 reveal">
+          <span class="font-mono-spec text-xs font-semibold px-2.5 py-1" style="background-color: var(--bg-invert); color: var(--text-invert);">04</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Education &amp; skills</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 line-a reveal" style="background-color: var(--bg-page); box-shadow: var(--shadow-md);">
+            <div class="px-5 py-3.5 line-b font-mono-spec text-xs font-semibold" style="background-color: var(--bg-invert); color: var(--text-invert);">
+              Education
+            </div>
+            <div class="divide-strong">
+              <div class="p-5 sm:p-6">
+                <div class="font-mono-spec text-xs mb-1.5" style="color: var(--accent-text);">Aug 2026 – Present</div>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight">Indian Institute of Technology, Kharagpur</h3>
+                <p class="text-sm sm:text-base font-medium mt-1" style="color: var(--text-secondary);">Bachelor of Laws (LL.B.), Intellectual Property Law</p>
+                <p class="text-xs sm:text-sm mt-1" style="color: var(--text-muted);">Rajiv Gandhi School of Intellectual Property Law (RGSOIPL)</p>
+              </div>
+
+              <div class="p-5 sm:p-6">
+                <div class="font-mono-spec text-xs mb-1.5" style="color: var(--text-muted);">Jul 2019 – Jul 2023</div>
+                <h3 class="text-lg sm:text-xl font-bold tracking-tight">J.C. Bose University of Science and Technology, YMCA</h3>
+                <p class="text-sm sm:text-base font-medium mt-1" style="color: var(--text-secondary);">Bachelor of Technology, Mechanical Engineering</p>
+                <p class="font-mono-spec text-xs mt-1.5" style="color: var(--text-muted);">Grade: 8.575</p>
+              </div>
+
+              <div class="p-5 sm:p-6">
+                <div class="font-mono-spec text-xs mb-1.5" style="color: var(--text-muted);">Dec 2026 · Certification</div>
+                <h3 class="text-base sm:text-lg font-bold tracking-tight">Understanding Legal Research: A Step-by-Step Approach</h3>
+                <p class="text-sm mt-1" style="color: var(--text-secondary);">Manupatra Academy</p>
+                <p class="font-mono-spec text-xs mt-1.5" style="color: var(--text-muted);">Credential ID: 1EFF2EB9F64848D8</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 line-a reveal" style="background-color: var(--bg-page); box-shadow: var(--shadow-md);">
+            <div class="px-5 py-3.5 line-b font-mono-spec text-xs font-semibold" style="background-color: var(--bg-invert); color: var(--text-invert);">
+              Skills &amp; tools
+            </div>
+            <ul class="divide-strong">
+              <li class="cap-row px-5 py-4 flex items-baseline gap-4">
+                <span class="cap-idx font-mono-spec text-xs font-semibold">01</span>
+                <span class="text-base font-semibold">CAD modelling: FreeCAD &amp; Siemens NX</span>
+              </li>
+              <li class="cap-row px-5 py-4 flex items-baseline gap-4">
+                <span class="cap-idx font-mono-spec text-xs font-semibold">02</span>
+                <span class="text-base font-semibold">CAM workflows, CNC routing &amp; machining</span>
+              </li>
+              <li class="cap-row px-5 py-4 flex items-baseline gap-4">
+                <span class="cap-idx font-mono-spec text-xs font-semibold">03</span>
+                <span class="text-base font-semibold">Static FEA &amp; mechanical assembly dissection</span>
+              </li>
+              <li class="cap-row px-5 py-4 flex items-baseline gap-4">
+                <span class="cap-idx font-mono-spec text-xs font-semibold">04</span>
+                <span class="text-base font-semibold">Design for manufacturing &amp; assembly (DFM / DFA)</span>
+              </li>
+              <li class="cap-row px-5 py-4 flex items-baseline gap-4">
+                <span class="cap-idx font-mono-spec text-xs font-semibold">05</span>
+                <span class="text-base font-semibold">3D printing, custom jigs &amp; rapid tooling</span>
+              </li>
+              <li class="cap-row px-5 py-4 flex items-baseline gap-4">
+                <span class="cap-idx font-mono-spec text-xs font-semibold">06</span>
+                <span class="text-base font-semibold">Quality systems (5S, Kaizen, TQM, 7 QC) &amp; legal research</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" style="background-color: var(--bg-page);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 sm:pt-24 sm:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end pb-14 line-b">
+        <div class="lg:col-span-7 reveal">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="font-mono-spec text-xs font-semibold px-2.5 py-1" style="background-color: var(--bg-invert); color: var(--text-invert);">05</span>
+            <span class="font-mono-spec text-xs font-semibold" style="color: var(--accent-text);">Contact</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] mb-5">
+            Open for legal internships
+          </h2>
+          <p class="text-base sm:text-lg leading-relaxed max-w-xl" style="color: var(--text-secondary);">
+            Looking for internships in litigation, corporate and commercial law, dispute resolution, regulatory work, or IP. Happy to hear from advocates, law firms, and legal teams.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 lg:flex lg:flex-col lg:items-end reveal">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="mailto:priyanshusrm.ps@gmail.com" class="btn-brutal-primary px-5 py-3 min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold">
+              <span>Email me</span>
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 8h10M9 4l4 4-4 4"></path>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/priyanshusrm-ps" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in new tab)" class="btn-brutal-secondary px-5 py-3 min-h-[44px] inline-flex items-center gap-2 text-sm font-semibold">
+              <span>LinkedIn</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M5 11L11 5M6 5h5v5"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3 font-mono-spec text-xs">
+            <span style="color: var(--text-primary);">priyanshusrm.ps@gmail.com</span>
+            <span style="color: var(--text-muted);" aria-hidden="true">·</span>
+            <button type="button" id="copy-email-btn" class="copy-email-link font-semibold underline underline-offset-4 min-h-[44px] px-1">
+              Copy email
+            </button>
+            <span id="copy-status" class="sr-only" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-wrap items-center justify-between gap-4 font-mono-spec text-xs" style="color: var(--text-muted);">
+        <div>Priyanshu Sharma · Delhi NCR, India</div>
+        <a href="#top" class="font-semibold inline-flex items-center gap-1.5 min-h-[44px] px-2 hover:underline" style="color: var(--text-primary);">
+          <span>Back to top</span>
+          <span aria-hidden="true">↑</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-black/60" aria-hidden="true"></div>
+
+  <aside id="spec-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-xl line-l flex flex-col" style="background-color: var(--bg-page);" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
+    <div class="px-5 py-4 line-b flex items-center justify-between gap-3" style="background-color: var(--bg-invert); color: var(--text-invert);">
+      <div class="font-mono-spec text-xs font-semibold">
+        <span>Build notes</span>
+        <span id="drawer-index" class="ml-2" style="color: var(--accent-on-invert);">01 / 04</span>
+      </div>
+      <button type="button" id="drawer-close" class="drawer-close-btn min-h-[44px] min-w-[44px] px-3 inline-flex items-center justify-center font-mono-spec text-xs font-semibold" aria-label="Close build notes">
+        Close
+      </button>
+    </div>
+
+    <div id="drawer-scroll-body" class="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
+      <div id="drawer-artwork" class="drawer-art-active w-full aspect-[16/10] line-a overflow-hidden"></div>
+
+      <div>
+        <div id="drawer-period" class="font-mono-spec text-xs mb-2" style="color: var(--accent-text);"></div>
+        <h3 id="drawer-title" class="text-2xl sm:text-3xl font-bold tracking-tight mb-3"></h3>
+        <p id="drawer-summary" class="text-base leading-relaxed" style="color: var(--text-secondary);"></p>
+      </div>
+
+      <div class="line-t pt-5">
+        <h4 class="font-mono-spec text-xs font-semibold mb-3" style="color: var(--text-primary);">Technical notes</h4>
+        <ul id="drawer-points" class="space-y-2.5 text-sm sm:text-base leading-relaxed list-disc pl-5" style="color: var(--text-secondary);"></ul>
+      </div>
+    </div>
+
+    <div class="px-5 py-4 line-t flex items-center justify-between gap-3" style="background-color: var(--bg-page);">
+      <button type="button" id="drawer-prev" class="btn-brutal-secondary px-3.5 py-2 min-h-[44px] font-mono-spec text-xs font-semibold">
+        ← Prev
+      </button>
+      <button type="button" id="drawer-next" class="btn-brutal-secondary px-3.5 py-2 min-h-[44px] font-mono-spec text-xs font-semibold">
+        Next →
+      </button>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+      requestAnimationFrame(() => {
+        document.body.classList.add('hero-ready');
+      });
+
+      const scrollBar = document.getElementById('scroll-progress');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const trackedSections = Array.from(document.querySelectorAll('section[id], footer[id]'));
+      let scrollTicking = false;
+      let heroVisible = true;
+
+      function updateScrollUI() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+        if (scrollBar) {
+          scrollBar.style.width = Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) + '%';
+        }
+
+        let currentId = '';
+        const triggerY = scrollTop + 160;
+        trackedSections.forEach((sec) => {
+          if (sec.offsetTop <= triggerY) {
+            currentId = sec.id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('href') === '#' + currentId;
+          link.classList.toggle('is-active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        heroVisible = scrollTop < window.innerHeight * 1.35;
+        scrollTicking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScrollUI);
+        }
+      }, { passive: true });
+      updateScrollUI();
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isOpen = !mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden', isOpen);
+          mobileBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+
+        mobileNavLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      document.querySelectorAll('.exp-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.exp-item');
+          if (!item) return;
+          const nextOpen = item.getAttribute('data-open') !== 'true';
+          item.setAttribute('data-open', String(nextOpen));
+          trigger.setAttribute('aria-expanded', String(nextOpen));
+          const panel = item.querySelector('.exp-panel');
+          if (panel) {
+            panel.setAttribute('aria-hidden', String(!nextOpen));
+          }
+        });
+      });
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      const exhibits = [
+        {
+          period: 'Feb 2026 – Present · FreeCAD & Static FEA',
+          title: '65mm Micro FPV Drone',
+          summary: '65mm wheelbase ducted micro FPV frame modelled in FreeCAD, with static FEA checking stress concentrations around the motor mounts and prop guards under thrust loads.',
+          points: [
+            'Parametric 65mm wheelbase ducted frame geometry built in FreeCAD.',
+            'Static FEA run to inspect peak stress zones around motor mounts and prop-guard struts under thrust.',
+            'Sized around micro-drone weight limits and printable wall-thickness tolerances.'
+          ]
+        },
+        {
+          period: "Jun 2024 · Design'n'Cut",
+          title: 'Circular Table Saw with Linear Bearing',
+          summary: "1-DOF linear-bearing sliding table and frame-mounted circular saw built in-house at Design'n'Cut to cut long wooden planks cleanly to length with less operator effort.",
+          points: [
+            'Single degree-of-freedom linear-bearing carriage designed for straight, repeatable crosscuts.',
+            'Frame-mounted circular saw assembly built to handle long timber stock safely on the floor.',
+            'Replaced manual setup steps, reducing rework and speeding up repeat batch cuts.'
+          ]
+        },
+        {
+          period: 'Dec 2023 – Apr 2024 · Custom Mechatronics Build',
+          title: 'Cantilever Cartesian FDM 3D Printer',
+          summary: 'Custom cantilever Cartesian FDM 3D printer assembled from aluminium extrusions, linear rails, lead screw and belt drives, a Bowden extruder, and custom 3D-printed brackets.',
+          points: [
+            'Structural frame built from aluminium extrusions, linear rails, and custom-printed mounts.',
+            'Lead-screw and belt-driven Cartesian motion axes paired with a Bowden extrusion system.',
+            'Electronics stack using NEMA 17 steppers, a BTT SKR V1.4 Turbo controller, and TMC2209 drivers.'
+          ]
+        },
+        {
+          period: 'Sep 2022 – Nov 2022 · B.Tech. Final Year Project · YMCA',
+          title: 'Pen Plotter with Automatic Pen Change',
+          summary: 'B.Tech. final year team project at J.C. Bose University of Science and Technology, YMCA: an Arduino-controlled XY pen plotter with an automatic tool changer (ATC) that swaps pens mid-job.',
+          points: [
+            'Arduino-driven XY gantry paired with a multi-slot automatic tool changer (ATC) dock.',
+            'Swaps pens mid-job without manual intervention during multi-colour vector plots.',
+            'Mechanical assembly modelled in Siemens NX and fabricated as a university team project.'
+          ]
+        }
+      ];
+
+      const exhibitCards = Array.from(document.querySelectorAll('.exhibit-card'));
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const specDrawer = document.getElementById('spec-drawer');
+      const drawerClose = document.getElementById('drawer-close');
+      const drawerPrev = document.getElementById('drawer-prev');
+      const drawerNext = document.getElementById('drawer-next');
+      const drawerScrollBody = document.getElementById('drawer-scroll-body');
+      const drawerArtwork = document.getElementById('drawer-artwork');
+      const drawerIndex = document.getElementById('drawer-index');
+      const drawerPeriod = document.getElementById('drawer-period');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerSummary = document.getElementById('drawer-summary');
+      const drawerPoints = document.getElementById('drawer-points');
+
+      let activeExhibitIndex = 0;
+      let lastTriggerEl = null;
+
+      function getDrawerFocusables() {
+        if (!specDrawer) return [];
+        return Array.from(
+          specDrawer.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+        );
+      }
+
+      function renderExhibit(idx) {
+        const data = exhibits[idx];
+        if (!data) return;
+
+        activeExhibitIndex = idx;
+
+        if (drawerScrollBody) {
+          drawerScrollBody.scrollTop = 0;
+        }
+
+        if (drawerArtwork) {
+          drawerArtwork.innerHTML = '';
+          const card = exhibitCards[idx];
+          const svg = card ? card.querySelector('svg') : null;
+          if (svg) {
+            drawerArtwork.appendChild(svg.cloneNode(true));
+          }
+        }
+
+        if (drawerIndex) drawerIndex.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(exhibits.length).padStart(2, '0');
+        if (drawerPeriod) drawerPeriod.textContent = data.period;
+        if (drawerTitle) drawerTitle.textContent = data.title;
+        if (drawerSummary) drawerSummary.textContent = data.summary;
+        if (drawerPoints) {
+          drawerPoints.innerHTML = '';
+          data.points.forEach((pt) => {
+            const li = document.createElement('li');
+            li.textContent = pt;
+            drawerPoints.appendChild(li);
+          });
+        }
+      }
+
+      function openDrawer(idx, triggerEl) {
+        lastTriggerEl = triggerEl || document.activeElement;
+        renderExhibit(idx);
+
+        if (drawerBackdrop) {
+          drawerBackdrop.classList.add('is-open');
+          drawerBackdrop.setAttribute('aria-hidden', 'false');
+        }
+        if (specDrawer) {
+          specDrawer.removeAttribute('inert');
+          specDrawer.classList.add('is-open');
+          specDrawer.setAttribute('aria-hidden', 'false');
+        }
+        document.body.style.overflow = 'hidden';
+
+        if (drawerClose) {
+          requestAnimationFrame(() => drawerClose.focus());
+        }
+      }
+
+      function closeDrawer() {
+        if (drawerBackdrop) {
+          drawerBackdrop.classList.remove('is-open');
+          drawerBackdrop.setAttribute('aria-hidden', 'true');
+        }
+        if (specDrawer) {
+          specDrawer.classList.remove('is-open');
+          specDrawer.setAttribute('aria-hidden', 'true');
+          specDrawer.setAttribute('inert', '');
+        }
+        document.body.style.overflow = '';
+
+        if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+          lastTriggerEl.focus();
+          lastTriggerEl = null;
+        }
+      }
+
+      exhibitCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.getAttribute('data-exhibit')) || 0;
+          openDrawer(idx, card);
+        });
+      });
+
+      if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+      if (drawerPrev) {
+        drawerPrev.addEventListener('click', () => {
+          renderExhibit((activeExhibitIndex - 1 + exhibits.length) % exhibits.length);
+        });
+      }
+      if (drawerNext) {
+        drawerNext.addEventListener('click', () => {
+          renderExhibit((activeExhibitIndex + 1) % exhibits.length);
+        });
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (!specDrawer || !specDrawer.classList.contains('is-open')) return;
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDrawer();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          renderExhibit((activeExhibitIndex - 1 + exhibits.length) % exhibits.length);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          renderExhibit((activeExhibitIndex + 1) % exhibits.length);
+        } else if (e.key === 'Tab') {
+          const focusables = getDrawerFocusables();
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      const copyStatus = document.getElementById('copy-status');
+      const emailAddr = 'priyanshusrm.ps@gmail.com';
+      let copyTimer = null;
+
+      function setCopyFeedback(text, liveMsg) {
+        if (copyEmailBtn) copyEmailBtn.textContent = text;
+        if (copyStatus) copyStatus.textContent = liveMsg;
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          if (copyEmailBtn) copyEmailBtn.textContent = 'Copy email';
+          if (copyStatus) copyStatus.textContent = '';
+        }, 2000);
+      }
+
+      /* Fallback to execCommand when Clipboard API is blocked in sandboxed iframes */
+      function fallbackCopy(text) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(area);
+        return ok;
+      }
+
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(emailAddr).then(
+              () => setCopyFeedback('Copied', 'Email address copied to clipboard.'),
+              () => {
+                if (fallbackCopy(emailAddr)) {
+                  setCopyFeedback('Copied', 'Email address copied to clipboard.');
+                } else {
+                  setCopyFeedback('Copy failed', 'Could not copy email address.');
+                }
+              }
+            );
+          } else if (fallbackCopy(emailAddr)) {
+            setCopyFeedback('Copied', 'Email address copied to clipboard.');
+          } else {
+            setCopyFeedback('Copy failed', 'Could not copy email address.');
+          }
+        });
+      }
+
+      const heroCanvas = document.getElementById('hero-cad-canvas');
+      const heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+      let canvasW = 0;
+      let canvasH = 0;
+      let pointerTargetX = 0;
+      let pointerTargetY = 0;
+      let pointerX = 0;
+      let pointerY = 0;
+      let rotY = 0.55;
+      let rotX = 0.42;
+
+      const ringSegments = 36;
+      const rings = [
+        { r: 155, z: -24, accent: false },
+        { r: 155, z: 24, accent: false },
+        { r: 112, z: -38, accent: true },
+        { r: 112, z: 38, accent: true },
+        { r: 58, z: -48, accent: false },
+        { r: 58, z: 48, accent: false }
+      ];
+
+      function resizeHeroCanvas() {
+        if (!heroCanvas || !heroCtx || !heroCanvas.parentElement) return;
+        const rect = heroCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasW = rect.width;
+        canvasH = rect.height;
+        heroCanvas.width = Math.max(1, Math.floor(canvasW * dpr));
+        heroCanvas.height = Math.max(1, Math.floor(canvasH * dpr));
+        heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function project3D(x, y, z, cx, cy, scale, rY, rX) {
+        const cosY = Math.cos(rY);
+        const sinY = Math.sin(rY);
+        const cosX = Math.cos(rX);
+        const sinX = Math.sin(rX);
+
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX;
+
+        const persp = 760 / (760 + z2);
+        return {
+          x: cx + x1 * scale * persp,
+          y: cy + y2 * scale * persp
+        };
+      }
+
+      function drawHeroCAD(rY, rX) {
+        if (!heroCtx || !canvasW || !canvasH) return;
+
+        heroCtx.clearRect(0, 0, canvasW, canvasH);
+
+        const isWide = canvasW >= 900;
+        const isSmall = canvasW < 768;
+        const cx = isWide ? canvasW * 0.80 : (isSmall ? canvasW * 0.86 : canvasW * 0.85);
+        const cy = isWide ? canvasH * 0.50 : (isSmall ? canvasH * 0.82 : canvasH * 0.62);
+        const scale = isWide ? Math.min(1.16, canvasW / 1120) : Math.min(0.62, canvasW / 540);
+
+        const inkColor = 'rgba(10, 10, 10, 0.28)';
+        const accentColor = '#C42503';
+
+        heroCtx.save();
+        heroCtx.setLineDash([4, 5]);
+        heroCtx.strokeStyle = inkColor;
+        heroCtx.lineWidth = 1;
+        const axisLen = 215;
+        const aX1 = project3D(-axisLen, 0, 0, cx, cy, scale, rY, rX);
+        const aX2 = project3D(axisLen, 0, 0, cx, cy, scale, rY, rX);
+        const aY1 = project3D(0, -axisLen, 0, cx, cy, scale, rY, rX);
+        const aY2 = project3D(0, axisLen, 0, cx, cy, scale, rY, rX);
+        const aZ1 = project3D(0, 0, -140, cx, cy, scale, rY, rX);
+        const aZ2 = project3D(0, 0, 140, cx, cy, scale, rY, rX);
+
+        heroCtx.beginPath();
+        heroCtx.moveTo(aX1.x, aX1.y); heroCtx.lineTo(aX2.x, aX2.y);
+        heroCtx.moveTo(aY1.x, aY1.y); heroCtx.lineTo(aY2.x, aY2.y);
+        heroCtx.moveTo(aZ1.x, aZ1.y); heroCtx.lineTo(aZ2.x, aZ2.y);
+        heroCtx.stroke();
+        heroCtx.restore();
+
+        rings.forEach((ring) => {
+          heroCtx.beginPath();
+          for (let i = 0; i <= ringSegments; i++) {
+            const theta = (i / ringSegments) * Math.PI * 2;
+            const p = project3D(Math.cos(theta) * ring.r, Math.sin(theta) * ring.r, ring.z, cx, cy, scale, rY, rX);
+            if (i === 0) heroCtx.moveTo(p.x, p.y);
+            else heroCtx.lineTo(p.x, p.y);
+          }
+          heroCtx.strokeStyle = ring.accent ? accentColor : inkColor;
+          heroCtx.globalAlpha = ring.accent ? 0.45 : 0.9;
+          heroCtx.lineWidth = ring.accent ? 1.3 : 1;
+          heroCtx.stroke();
+        });
+
+        heroCtx.globalAlpha = 0.8;
+        heroCtx.strokeStyle = inkColor;
+        heroCtx.lineWidth = 1;
+        for (let i = 0; i < 12; i++) {
+          const theta = (i / 12) * Math.PI * 2;
+          const c = Math.cos(theta);
+          const s = Math.sin(theta);
+
+          const pOut1 = project3D(c * 155, s * 155, -24, cx, cy, scale, rY, rX);
+          const pOut2 = project3D(c * 155, s * 155, 24, cx, cy, scale, rY, rX);
+          const pIn1 = project3D(c * 58, s * 58, -48, cx, cy, scale, rY, rX);
+          const pIn2 = project3D(c * 58, s * 58, 48, cx, cy, scale, rY, rX);
+
+          heroCtx.beginPath();
+          heroCtx.moveTo(pOut1.x, pOut1.y); heroCtx.lineTo(pOut2.x, pOut2.y);
+          heroCtx.moveTo(pIn1.x, pIn1.y); heroCtx.lineTo(pIn2.x, pIn2.y);
+          if (i % 2 === 0) {
+            heroCtx.moveTo(pIn1.x, pIn1.y); heroCtx.lineTo(pOut1.x, pOut1.y);
+            heroCtx.moveTo(pIn2.x, pIn2.y); heroCtx.lineTo(pOut2.x, pOut2.y);
+          }
+          heroCtx.stroke();
+
+          if (i % 3 === 0) {
+            const pNode = project3D(c * 112, s * 112, 38, cx, cy, scale, rY, rX);
+            heroCtx.beginPath();
+            heroCtx.arc(pNode.x, pNode.y, 2.8, 0, Math.PI * 2);
+            heroCtx.fillStyle = accentColor;
+            heroCtx.globalAlpha = 0.8;
+            heroCtx.fill();
+            heroCtx.globalAlpha = 0.8;
+          }
+        }
+        heroCtx.globalAlpha = 1;
+      }
+
+      if (isFinePointer) {
+        window.addEventListener('mousemove', (e) => {
+          pointerTargetX = (e.clientX / window.innerWidth - 0.5) * 2;
+          pointerTargetY = (e.clientY / window.innerHeight - 0.5) * 2;
+        }, { passive: true });
+      }
+
+      function animateHero() {
+        if (heroVisible && heroCtx) {
+          pointerX += (pointerTargetX - pointerX) * 0.06;
+          pointerY += (pointerTargetY - pointerY) * 0.06;
+
+          const scrollSpin = (window.scrollY || 0) * 0.002;
+          rotY += 0.003;
+          rotX += (0.42 + pointerY * 0.28 - rotX) * 0.06;
+
+          drawHeroCAD(rotY + pointerX * 0.35 + scrollSpin, rotX);
+        }
+        requestAnimationFrame(animateHero);
+      }
+
+      resizeHeroCanvas();
+      drawHeroCAD(rotY, rotX);
+      if (!prefersReducedMotion) {
+        requestAnimationFrame(animateHero);
+      }
+
+      window.addEventListener('resize', () => {
+        resizeHeroCanvas();
+        if (prefersReducedMotion) {
+          drawHeroCAD(rotY, rotX);
+        }
+        updateScrollUI();
+      });
+    })();
+  </script>
+</body>
+</html>
